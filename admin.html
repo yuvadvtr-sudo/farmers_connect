@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Admin</title></head><body>
+<header>Module 5: Help & Admin <a href="index.html">Home</a></header>
+<div class="box" id="login"><h2>Admin Login</h2>
+<input id="u" placeholder="Username"><input id="p" type="password" placeholder="Password">
+<button onclick="L()">Login</button><p id="e" class="msg err"></p></div>
+<div id="dash" style="display:none">
+<div class="box"><h2>Verify Buyers</h2><table><tr><th>Buyer</th><th>Status</th><th></th></tr>
+<tr><td>Anand Traders</td><td>Pending</td><td><button onclick="v(this)">Verify</button></td></tr>
+<tr><td>Fresh Mart</td><td>Pending</td><td><button onclick="v(this)">Verify</button></td></tr></table></div>
+<div class="box"><h2>Update Market Price</h2><select id="crop"></select>
+<input id="np" type="number" placeholder="New price (Rs/kg)"><button onclick="up()">Update</button><p id="m" class="msg ok"></p></div>
+<div class="box"><h2>Complaints</h2><table><tr><th>ID</th><th>Problem</th><th>Status</th></tr>
+<tr><td>C1</td><td>Payment delay</td><td><select><option>Pending</option><option>In Progress</option><option>Resolved</option></select></td></tr>
+<tr><td>C2</td><td>Wrong price shown</td><td><select><option>Pending</option><option>In Progress</option><option>Resolved</option></select></td></tr></table></div></div>
+<script src="prices.js"></script><script>
+fillCrops("crop");
+function L(){if(u.value=="admin"&&p.value=="admin"){login.style.display="none";dash.style.display="block"}else e.textContent="Invalid Admin Login (use admin / admin)"}
+function v(b){b.parentNode.previousElementSibling.textContent="Verified";b.disabled=true}
+function up(){if(!np.value)return;prices[crop.value]=+np.value;m.textContent=crop.value+" updated to Rs "+np.value}
+</script></body></html>

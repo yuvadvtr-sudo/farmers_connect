@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Buyer Dashboard</title></head><body>
+<header>Module 3: Buyer Management <a href="orders.html">Orders</a><a href="buyer-login.html">Logout</a></header>
+<div class="box"><h2>Post Crop Requirement</h2>
+<select id="crop"></select><input id="qty" type="number" placeholder="Required quantity (kg)">
+<input id="pr" type="number" placeholder="Offer price (Rs/kg)"><input id="loc" placeholder="Location">
+<button onclick="post()">Post Requirement</button><p id="m" class="msg"></p>
+<h2>Available Farmer Crops</h2>
+<table><tr><th>Farmer</th><th>Crop</th><th>Qty</th><th>Price</th><th></th></tr>
+<tr><td>Ravi</td><td>Tomato</td><td>500</td><td>25</td><td><button onclick="offer(this)">Send Offer</button></td></tr>
+<tr><td>Kumar</td><td>Onion</td><td>300</td><td>31</td><td><button onclick="offer(this)">Send Offer</button></td></tr>
+<tr><td>Selvi</td><td>Rice</td><td>800</td><td>46</td><td><button onclick="offer(this)">Send Offer</button></td></tr></table></div>
+<script src="prices.js"></script><script>
+fillCrops("crop");
+function post(){if(!qty.value||!pr.value||!loc.value){m.className="msg err";m.textContent="Fill all details";return}
+m.className="msg ok";m.textContent="Requirement saved"}
+function offer(b){b.textContent="Offer Sent";b.disabled=true}
+</script></body></html>

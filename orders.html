@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Orders</title></head><body>
+<header>Module 4: Sales & Delivery <a href="index.html">Home</a></header>
+<div class="box"><h2>My Orders</h2>
+<table><tr><th>Order ID</th><th>Crop</th><th>Qty</th><th>Rate</th><th>Total</th><th>Status</th></tr>
+<tr><td>FC101</td><td>Tomato</td><td>500</td><td>28</td><td>14000</td><td>
+<select><option>Confirmed</option><option>Transport Arranged</option><option>In Delivery</option><option>Delivered</option></select></td></tr>
+<tr><td>FC102</td><td>Onion</td><td>300</td><td>31</td><td>9300</td><td>
+<select><option>Confirmed</option><option>Transport Arranged</option><option>In Delivery</option><option>Delivered</option></select></td></tr></table>
+<p><label><input type="checkbox" style="width:auto" id="pay"> Payment received</label></p>
+<button onclick="done()">Complete Order</button><p id="m" class="msg"></p></div>
+<script>function done(){const s=document.querySelector("select").value;
+if(s=="Delivered"&&pay.checked){m.className="msg ok";m.textContent="Order Completed"}
+else{m.className="msg err";m.textContent="Delivery and payment must both be confirmed"}}</script></body></html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Farmer Dashboard</title></head><body>
+<header>Module 1: Farmer Management <a href="market-prices.html">Prices</a><a href="orders.html">Orders</a><a href="farmer-login.html">Logout</a></header>
+<div class="box"><h2>Add Crop</h2>
+<label>Crop</label><select id="crop" onchange="show()"></select>
+<p id="rng"></p>
+<label>Quantity (kg)</label><input id="qty" type="number">
+<label>Quality</label><select id="gr"><option>Grade A</option><option>Grade B</option><option>Grade C</option></select>
+<label>Your Price (Rs/kg) - only within 5% of market price</label><input id="pr" type="number">
+<label>Location</label><input id="loc">
+<button onclick="add()">Add Crop</button><p id="m" class="msg"></p>
+<h3>My Crops</h3><table><tr><th>Crop</th><th>Qty</th><th>Grade</th><th>Price</th></tr><tbody id="t"></tbody></table></div>
+<script src="prices.js"></script><script>
+fillCrops("crop");show();
+function show(){const p=prices[crop.value];rng.textContent=`Market price: Rs ${p}/kg  |  Allowed: Rs ${(p*0.95).toFixed(2)} to Rs ${(p*1.05).toFixed(2)}`}
+function add(){const p=prices[crop.value],v=+pr.value;
+if(!qty.value||!v||!loc.value){m.className="msg err";m.textContent="Fill all details";return}
+if(v<p*0.95||v>p*1.05){m.className="msg err";m.textContent="Price must be within 5% of market price";return}
+m.className="msg ok";m.textContent="Crop added successfully";
+t.innerHTML+=`<tr><td>${crop.value}</td><td>${qty.value}</td><td>${gr.value}</td><td>Rs ${v}</td></tr>`}
+</script></body></html>

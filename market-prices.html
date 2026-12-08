@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Market Prices</title></head><body>
+<header>Module 2: Market Price & Matching <a href="index.html">Home</a></header>
+<div class="box"><h2>Today's Market Prices</h2>
+<table><tr><th>Crop</th><th>Price/kg</th><th>Allowed (-5%)</th><th>Allowed (+5%)</th></tr><tbody id="t"></tbody></table>
+<h2>Find Best Buyer</h2>
+<select id="crop"></select><input id="qty" type="number" placeholder="Quantity (kg)">
+<button onclick="best()">Find</button><p id="m" class="msg"></p></div>
+<script src="prices.js"></script><script>
+fillCrops("crop");
+for(const c in prices){const p=prices[c];t.innerHTML+=`<tr><td>${c}</td><td>${p}</td><td>${(p*.95).toFixed(2)}</td><td>${(p*1.05).toFixed(2)}</td></tr>`}
+// sample buyers
+const buyers=[{n:"Buyer A",f:.95,q:300,v:true},{n:"Buyer B",f:1.05,q:500,v:true},{n:"Buyer C",f:1.02,q:600,v:true},{n:"Buyer D",f:1.05,q:900,v:false}];
+function best(){const p=prices[crop.value],q=+qty.value;
+const ok=buyers.filter(b=>b.v&&b.q>=q).sort((a,b)=>b.f-a.f);
+if(!ok.length){m.className="msg err";m.textContent="No Suitable Buyer Found";return}
+const b=ok[0],pr=(p*b.f).toFixed(2);m.className="msg ok";
+m.textContent=`Best: ${b.n} offers Rs ${pr}/kg. Total = Rs ${(pr*q).toFixed(2)}`}
+</script></body></html>
